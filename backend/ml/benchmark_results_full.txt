@@ -1,0 +1,131 @@
+========================================================================
+STUDENT DROPOUT PREDICTION -- FULL BENCHMARK REPORT
+========================================================================
+
+Dataset  : UCI Student Dropout and Academic Success
+Samples  : 4,424  (train: 3,539  |  test: 885)
+Split    : 80% / 20% stratified  |  random_state=42
+Scaler   : StandardScaler (fit on train only)
+SMOTE    : Applied only to RF+SMOTE training data after scaling
+
+========================================================================
+MODELS
+========================================================================
+  M1: RF Original  -- RandomForest n=200, class_weight=balanced, no SMOTE
+  M2: RF + SMOTE   -- RandomForest n=200, class_weight=None, SMOTE on train
+  M3: Log. Reg.    -- LogisticRegression max_iter=1000, class_weight=balanced
+  M4: Dec. Tree    -- DecisionTreeClassifier class_weight=balanced
+
+========================================================================
+OVERALL TEST-SET METRICS
+========================================================================
+METRIC                              RF-Orig   RF-SMOTE         LR         DT
+------------------------------------------------------------------------
+Accuracy                             0.7729     0.7571     0.7288     0.6904
+Weighted Precision                   0.7616     0.7587     0.7754     0.6980
+Weighted Recall                      0.7729     0.7571     0.7288     0.6904
+Weighted F1 Score                    0.7587     0.7565     0.7441     0.6936
+ROC AUC (OvR, wtd)                   0.9025     0.9024     0.8906     0.7590
+------------------------------------------------------------------------
+
+========================================================================
+PER-CLASS RECALL (TEST SET)
+========================================================================
+CLASS                               RF-Orig   RF-SMOTE         LR         DT
+------------------------------------------------------------------------
+Graduate                             0.9208     0.8643     0.7783     0.7828
+Enrolled                             0.3648     0.4780     0.6226     0.4465
+Dropout                              0.7711     0.7465     0.7113     0.6831
+------------------------------------------------------------------------
+
+========================================================================
+5-FOLD STRATIFIED CROSS VALIDATION (weighted F1 on training data)
+========================================================================
+MODEL                               Mean F1    Std Dev
+------------------------------------------------------------------------
+RF Original (balanced)               0.7543     0.0062
+RF + SMOTE                           0.8440     0.0147
+Logistic Regression                  0.7534     0.0082
+Decision Tree                        0.6808     0.0158
+------------------------------------------------------------------------
+
+========================================================================
+ANALYSIS
+========================================================================
+Best overall weighted F1   : RF Original (balanced)  (0.7587)
+Best for Enrolled recall   : Logistic Regression  (0.6226)
+
+Enrolled class performance analysis:
+  The Enrolled class is the hardest to classify (794 of 4424 = 18% of data).
+  class_weight='balanced' in RF Original up-weights Enrolled but the tree
+  ensemble still favours majority-class boundaries. SMOTE physically adds
+  synthetic Enrolled (and Dropout) points so the classifier sees more boundary
+  examples during training, which improves Enrolled recall at the cost of a
+  small drop in Graduate recall. Logistic Regression with balanced weights
+  achieves the best Enrolled recall among all models because its linear
+  decision boundary is less prone to over-fitting on the majority class.
+
+Recommendation:
+  For production use where minimising undetected at-risk students (Dropout)
+  is the priority, RF Original offers the best overall balance (F1, ROC AUC).
+  If equal treatment of the Enrolled class is required, combine RF + SMOTE
+  or use Logistic Regression as an interpretable baseline.
+
+========================================================================
+FULL CLASSIFICATION REPORTS
+========================================================================
+
+RF Original (balanced)
+------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    Graduate       0.78      0.92      0.84       442
+    Enrolled       0.60      0.36      0.45       159
+     Dropout       0.83      0.77      0.80       284
+
+    accuracy                           0.77       885
+   macro avg       0.73      0.69      0.70       885
+weighted avg       0.76      0.77      0.76       885
+
+
+RF + SMOTE
+------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    Graduate       0.81      0.86      0.83       442
+    Enrolled       0.47      0.48      0.48       159
+     Dropout       0.84      0.75      0.79       284
+
+    accuracy                           0.76       885
+   macro avg       0.71      0.70      0.70       885
+weighted avg       0.76      0.76      0.76       885
+
+
+Logistic Regression
+------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    Graduate       0.84      0.78      0.81       442
+    Enrolled       0.40      0.62      0.49       159
+     Dropout       0.89      0.71      0.79       284
+
+    accuracy                           0.73       885
+   macro avg       0.71      0.70      0.69       885
+weighted avg       0.78      0.73      0.74       885
+
+
+Decision Tree
+------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+    Graduate       0.78      0.78      0.78       442
+    Enrolled       0.40      0.45      0.42       159
+     Dropout       0.73      0.68      0.71       284
+
+    accuracy                           0.69       885
+   macro avg       0.64      0.64      0.64       885
+weighted avg       0.70      0.69      0.69       885
+
+========================================================================
+END OF REPORT
+========================================================================
