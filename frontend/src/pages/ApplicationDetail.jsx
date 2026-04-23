@@ -49,7 +49,7 @@ function DataRow({ label: lbl, value }) {
   return (
     <div className="flex justify-between py-1.5 text-sm border-b border-gray-50 last:border-0">
       <span className="text-gray-500">{lbl}</span>
-      <span className="font-medium text-gray-800 text-right max-w-[55%]">{value ?? '—'}</span>
+      <span className="font-medium text-gray-800 text-right max-w-[55%]">{value ?? 'N/A'}</span>
     </div>
   )
 }

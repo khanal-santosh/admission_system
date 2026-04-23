@@ -157,13 +157,13 @@ export default function AdminDashboard() {
                           })}
                         </td>
                         <td className="px-4 py-3">
-                          {pred ? <RiskBadge risk_label={pred.risk_label} /> : '—'}
+                          {pred ? <RiskBadge risk_label={pred.risk_label} /> : 'N/A'}
                         </td>
                         <td className="px-4 py-3 text-gray-700">
-                          {pred ? `${pred.risk_score}/100` : '—'}
+                          {pred ? `${pred.risk_score}/100` : 'N/A'}
                         </td>
                         <td className="px-4 py-3 text-gray-700">
-                          {pred?.predicted_class ?? '—'}
+                          {pred?.predicted_class ?? 'N/A'}
                         </td>
                         <td className="px-4 py-3">
                           <span className={`text-xs font-semibold px-2 py-0.5 rounded-full capitalize ${statusCls}`}>

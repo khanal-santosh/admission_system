@@ -174,7 +174,7 @@ export default function ApplicantForm() {
         if (data && data.length > 0) {
           const app = data[0]
           if (!editMode) {
-            // User already has an application and didn't click Edit — redirect to status
+            // User already has an application and didn't click Edit - redirect to status
             navigate('/status', { replace: true })
             return
           }
@@ -314,7 +314,7 @@ export default function ApplicantForm() {
     payload.curricular_units_2nd_sem_evaluations = Math.round(sum(half2, 'enrolled'))
     payload.curricular_units_2nd_sem_without_evaluations = 0
 
-    // Economic indicators — dataset baseline values (auto-set, not shown to student)
+    // Economic indicators - dataset baseline values (auto-set, not shown to student)
     payload.unemployment_rate = 10.8
     payload.inflation_rate = 1.4
     payload.gdp = 1.74
@@ -469,7 +469,7 @@ export default function ApplicantForm() {
                     <li><strong>Scottish Highers / Advanced Highers:</strong> Use your average percentage from SQA results.</li>
                     <li><strong>Bachelor's / HND / HNC:</strong> Enter your final overall percentage or GPA × 20.</li>
                     <li><strong>International (e.g. Indian %, Nepalese %):</strong> Enter your final % directly.</li>
-                    <li><strong>Not sure?</strong> Check your official transcript — use the overall or final year %.</li>
+                    <li><strong>Not sure?</strong> Check your official transcript: use the overall or final year %.</li>
                   </ul>
                 </InfoBox>
                 <div className="col-span-full border-t border-gray-100 pt-2">
@@ -485,7 +485,7 @@ export default function ApplicantForm() {
                 />
                 <div className="col-span-full border-t border-gray-100 pt-2">
                   <p className="text-sm font-semibold text-gray-600">Application Route</p>
-                  <p className="text-xs text-gray-400 mt-0.5">How you are applying — not the course. E.g. first round, transfer, international student, mature student.</p>
+                  <p className="text-xs text-gray-400 mt-0.5">How you are applying, not the course. E.g. first round, transfer, international student, mature student.</p>
                 </div>
                 <SelectField
                   label="Application Route / Entry Type"
