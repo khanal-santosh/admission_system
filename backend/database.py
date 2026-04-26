@@ -9,7 +9,7 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "postgresql://postgres:postgres123@localhost:5432/school_admission_db",
+    "postgresql://postgres:Alish%402056@localhost:5432/school_admission_db",
 )
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
